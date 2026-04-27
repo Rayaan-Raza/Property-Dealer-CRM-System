@@ -1,9 +1,14 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, "..", ".env.local") });
+require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
+
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 
-const MONGODB_URI = "mongodb://localhost:27017/property-dealer-crm";
+const MONGODB_URI =
+  process.env.MONGODB_URI || "mongodb://localhost:27017/property-dealer-crm";
 
 const UserSchema = new mongoose.Schema(
   {

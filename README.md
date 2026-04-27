@@ -70,6 +70,8 @@ This creates:
 - Agent: `usman@crm.com` / `agent123`
 - 12 sample leads with activity history
 
+The seed script reads **`MONGODB_URI` from `.env.local`** (same as the Next.js app). If login says “Invalid email or password” after seeding, you were likely writing users to a different database than the app uses—fix `MONGODB_URI` in `.env.local`, then run `npm run seed` again.
+
 ### Run Development Server
 
 ```bash
